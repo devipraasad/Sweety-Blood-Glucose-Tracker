@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+const API_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 const SLOTS = ['Morning', 'After breakfast', 'After lunch', 'After dinner'];
 const EMPTY_READING = { reading_date: '', slot: 'Morning', value: '' };
 const today = () => new Date().toISOString().slice(0, 10);
@@ -63,6 +63,11 @@ function AuthScreen({ onAuth }) {
     }
   };
 
+  const changeMode = (nextMode) => {
+    setMode(nextMode);
+    setError('');
+  };
+
   return (
     <main className="auth-page">
       <section className="auth-story">
@@ -84,8 +89,22 @@ function AuthScreen({ onAuth }) {
           <h2>{mode === 'login' ? 'Sign in to Sweety' : 'Create your account'}</h2>
           <p className="muted">{mode === 'login' ? 'Continue building your glucose history.' : 'Set up your private glucose tracker.'}</p>
           <div className="mode-switch">
-            <button className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Sign in</button>
-            <button className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Register</button>
+            <button
+              type="button"
+              className={mode === 'login' ? 'active' : ''}
+              aria-pressed={mode === 'login'}
+              onClick={() => changeMode('login')}
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              className={mode === 'register' ? 'active' : ''}
+              aria-pressed={mode === 'register'}
+              onClick={() => changeMode('register')}
+            >
+              Register
+            </button>
           </div>
           <form onSubmit={submit}>
             {mode === 'register' && (

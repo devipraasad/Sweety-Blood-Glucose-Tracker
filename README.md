@@ -43,7 +43,7 @@ The API runs at `http://localhost:5000/api`.
 Create `frontend/.env`:
 
 ```env
-VITE_API_URL=http://localhost:5000/api
+VITE_API_URL=/api
 ```
 
 Install and run:
@@ -55,6 +55,7 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:5173` by default.
+During local development, Vite proxies `/api` to `http://localhost:5000`.
 
 ## API endpoints
 
